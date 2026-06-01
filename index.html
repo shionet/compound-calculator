@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>复利计算器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="control-panel" aria-label="方案参数">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">复利计算器</p>
+              <h1>资产路径对比</h1>
+            </div>
+            <button class="ghost-button" id="addScenarioButton" type="button">新增方案</button>
+          </div>
+
+          <form class="scenario-form" id="scenarioForm">
+            <label>
+              <span>方案名称</span>
+              <input id="nameInput" name="name" type="text" maxlength="18" required />
+            </label>
+
+            <div class="field-grid">
+              <label>
+                <span>当前资产</span>
+                <input id="currentAssetInput" name="currentAsset" type="text" inputmode="decimal" required />
+              </label>
+              <label>
+                <span>当前年龄</span>
+                <input id="currentAgeInput" name="currentAge" type="text" inputmode="numeric" required />
+              </label>
+              <label>
+                <span>退休年龄</span>
+                <input id="retirementAgeInput" name="retirementAge" type="text" inputmode="numeric" required />
+              </label>
+              <label>
+                <span>结束年龄</span>
+                <input id="endAgeInput" name="endAge" type="text" inputmode="numeric" required />
+              </label>
+              <label>
+                <span>当前年薪</span>
+                <input id="salaryInput" name="salary" type="text" inputmode="decimal" required />
+              </label>
+              <label>
+                <span>当前年消费</span>
+                <input id="expenseInput" name="expense" type="text" inputmode="decimal" required />
+              </label>
+              <label>
+                <span>投资收益率 %</span>
+                <input id="returnRateInput" name="returnRate" type="text" inputmode="decimal" required />
+              </label>
+              <label>
+                <span>工资增长率 %</span>
+                <input id="salaryGrowthRateInput" name="salaryGrowthRate" type="text" inputmode="decimal" required />
+              </label>
+              <label>
+                <span>消费增长率 %</span>
+                <input id="expenseGrowthRateInput" name="expenseGrowthRate" type="text" inputmode="decimal" required />
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="primary-button" id="saveScenarioButton" type="submit">保存方案</button>
+              <button class="secondary-button" id="cloneNoReturnButton" type="button">生成无投资收益方案</button>
+            </div>
+            <p class="form-message" id="formMessage" role="status"></p>
+          </form>
+        </aside>
+
+        <section class="result-area" aria-label="计算结果">
+          <div class="chart-section">
+            <div class="chart-header">
+              <div>
+                <p class="eyebrow">走势图</p>
+                <h2>资产随年龄变化</h2>
+              </div>
+              <div class="chart-legend" id="chartLegend" aria-label="图例"></div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="assetChart" role="img" aria-label="多方案资产走势图"></svg>
+              <div class="chart-tooltip" id="chartTooltip" hidden></div>
+            </div>
+          </div>
+
+          <div class="summary-grid" id="summaryGrid" aria-label="方案汇总"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
